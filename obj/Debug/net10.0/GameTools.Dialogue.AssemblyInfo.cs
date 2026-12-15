@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GameTools.Dialogue")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4211d323789325366fe0e1cc05599ef4b493ac0f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7e6e275045dd4400ef2da863a144c471ccf5820")]
 [assembly: System.Reflection.AssemblyProductAttribute("GameTools.Dialogue")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GameTools.Dialogue")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

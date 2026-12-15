@@ -3,5 +3,5 @@ At first, you put the layer number. Each line that has the same layer number as 
 After the layer number, you put the command symbol.
 
 As default:
-> ">" is to set the name of the speaker;
-> "-" is to set the content of the dialogue;
+- ">" is to set the name of the speaker;
+- "-" is to set the content of the dialogue;

@@ -109,13 +109,20 @@ public class DialogueReader(string path)
         //otherwise return null, stating that the dialogue is ended
         else return null;
 
-        //get the first character
-        char firstChar = dialogue[lineIndex][0];
+        //get the line layer as a string
+        string lineLayerString = "";
+        foreach (char c in dialogue[lineIndex])
+        {
+            //check all characters until it's not a number
+            if (!int.TryParse(c.ToString(), out int temp)) break;
+            //if it's a number add it to the string
+            lineLayerString += temp.ToString();
+        }
 
-        //if it's not a number, then always execute it
-        if (!int.TryParse(firstChar.ToString(), out int lineLayer)) return dialogue[lineIndex];
-        //if the layer it's equal to the line layer then return the command
-        if (layer == lineLayer) return dialogue[lineIndex].Substring(1);
+        //if there's not a number, then always execute it
+        if (!int.TryParse(lineLayerString, out int lineLayer)) return dialogue[lineIndex];
+        //if the layer it's equal to the line layer then return the command (without the line layer)
+        if (layer == lineLayer) return dialogue[lineIndex][lineLayerString.Length..];
         //if the layer it's different, check for the next line
         return NextCommand(layer);
     }
