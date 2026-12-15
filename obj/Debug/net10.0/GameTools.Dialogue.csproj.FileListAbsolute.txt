@@ -9,3 +9,4 @@ C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\De
 C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\refint\GameTools.Dialogue.dll
 C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.pdb
 C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\ref\GameTools.Dialogue.dll
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.sourcelink.json
