@@ -1,0 +1,11 @@
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\bin\Debug\net10.0\GameTools.Dialogue.deps.json
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\bin\Debug\net10.0\GameTools.Dialogue.dll
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\bin\Debug\net10.0\GameTools.Dialogue.pdb
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.AssemblyInfoInputs.cache
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.AssemblyInfo.cs
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.csproj.CoreCompileInputs.cache
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.dll
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\refint\GameTools.Dialogue.dll
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\GameTools.Dialogue.pdb
+C:\Users\Gabriele\Documents\Personal\Progetti\Librerie\GameTools.Dialogue\obj\Debug\net10.0\ref\GameTools.Dialogue.dll
