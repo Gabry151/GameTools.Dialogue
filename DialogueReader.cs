@@ -1,14 +1,19 @@
 ﻿namespace GameTools.Dialogue;
 
-public class DialogueReader
+public class DialogueReader(string path)
 {
     public string? Name { get; set; }
     public string? Content { get; set; }
 
+    private readonly string path = path;
     private List<string> dialogue = new();
     private int lineIndex = -1;
 
 
+    public bool Read(string dialogueName)
+    {
+        return Read(path, dialogueName);
+    }
     public bool Read(string path, string dialogueName)
     {
         //clear the previous dialogue
@@ -51,7 +56,7 @@ public class DialogueReader
         }
         catch (Exception e)
         {
-            Console.WriteLine("Dialogue Reader Exception: " + e.Message);
+            Console.WriteLine("Dialogue Reader Exception -> " + e.Message);
             return false;
         }
     }
@@ -92,7 +97,7 @@ public class DialogueReader
         }
         catch (Exception e)
         {
-            Console.WriteLine("Dialogue Reader Exception: " + e.Message);
+            Console.WriteLine("Dialogue Reader Exception -> " + e.Message);
             return false;
         }
     }
