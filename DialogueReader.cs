@@ -4,6 +4,7 @@ public class DialogueReader(string path)
 {
     public string? Name { get; set; }
     public string? Content { get; set; }
+    public event Action<(int, string)[]>? OnChoice;
 
     private readonly string path = path;
     private List<string> dialogue = new();
@@ -75,16 +76,40 @@ public class DialogueReader(string path)
             {
                 //if it starts with the name symbol
                 case DialogueConst.DIALOGUE_NAME:
-                    //set the name
-                    Name = command[1..];
+                    //set the name (skip command and blank space)
+                    Name = command[2..];
                     //and continue to the next line
                     Next(layer);
                     break;
 
                 //if it starts with the content symbol
                 case DialogueConst.DIALOGUE_CONTENT:
-                    //set the content
-                    Content = command[1..];
+                    //set the content (skip command and blank space)
+                    Content = command[2..];
+                    break;
+
+                case DialogueConst.DIALOGUE_STARTCHOICE:
+                    //get all the choices
+                    string? line;
+                    //if ((line = NextCommand(layer)) == null) throw new Exception("no choices.");
+                    List<(int, string)> choices = [];
+                    while ((line = NextCommand(layer)) != null && line[0] == DialogueConst.DIALOGUE_OPTION)
+                    {
+                        //remove the dialogue_option symbol
+                        line = line[1..];
+
+                        //get the layer
+                        string? lineLayerString = GetLineLayerString(line);
+                        if (lineLayerString == null) throw new Exception("no layer.");
+
+                        //set the line without the layer
+                        line = line[(lineLayerString.Length + 1)..];
+
+                        //add the choice
+                        choices.Add((int.Parse(lineLayerString), line));
+                    }
+
+                    OnChoice?.Invoke(choices.ToArray());
                     break;
 
                 //if there's a unhandled symbol, throw the exception
@@ -109,15 +134,8 @@ public class DialogueReader(string path)
         //otherwise return null, stating that the dialogue is ended
         else return null;
 
-        //get the line layer as a string
-        string lineLayerString = "";
-        foreach (char c in dialogue[lineIndex])
-        {
-            //check all characters until it's not a number
-            if (!int.TryParse(c.ToString(), out int temp)) break;
-            //if it's a number add it to the string
-            lineLayerString += temp.ToString();
-        }
+        //get the line layer
+        string? lineLayerString = GetLineLayerString(dialogue[lineIndex]);
 
         //if there's not a number, then always execute it
         if (!int.TryParse(lineLayerString, out int lineLayer)) return dialogue[lineIndex];
@@ -125,5 +143,36 @@ public class DialogueReader(string path)
         if (layer == lineLayer) return dialogue[lineIndex][lineLayerString.Length..];
         //if the layer it's different, check for the next line
         return NextCommand(layer);
+
+        // //get the line layer as a string
+        // string lineLayerString = "";
+        // foreach (char c in dialogue[lineIndex])
+        // {
+        //     //check all characters until it's not a number
+        //     if (!int.TryParse(c.ToString(), out int temp)) break;
+        //     //if it's a number add it to the string
+        //     lineLayerString += temp.ToString();
+        // }
+
+        // //if there's not a number, then always execute it
+        // if (!int.TryParse(lineLayerString, out int lineLayer)) return dialogue[lineIndex];
+        // //if the layer it's equal to the line layer then return the command (without the line layer)
+        // if (layer == lineLayer) return dialogue[lineIndex][lineLayerString.Length..];
+        // //if the layer it's different, check for the next line
+        // return NextCommand(layer);
+    }
+
+    private static string? GetLineLayerString(string line)
+    {
+        //get the line layer as a string
+        string? lineLayerString = null;
+        foreach (char c in line)
+        {
+            //check all characters until it's not a number
+            if (!int.TryParse(c.ToString(), out int temp)) break;
+            //if it's a number add it to the string
+            lineLayerString += temp.ToString();
+        }
+        return lineLayerString;
     }
 }
