@@ -11,16 +11,25 @@ As default:
 
 Here's an example:
 >000n Professor
+>
 >000c So... Which one do you choose?
 >
+>
 >000[
+>
 >o1 Bulb
+>
 >o2 Turtle
+>
 >o3 Salamander
+>
 >]
+>
 >
 >001c A bulb will help you in the grass!
 >
+>
 >002c A turtle will help you in the water!
+>
 >
 >003c A salamander will help you in the heat!
